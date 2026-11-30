@@ -18,3 +18,4 @@ Frente a una tarea:
 - No publicar datos locales ni credenciales.
 - Consultar las convenciones de [templates](templates/).
 - Sustituir #N por el número real de Issue después de crearla.
+- Las Pull Requests se abren siempre hacia la rama develop.
