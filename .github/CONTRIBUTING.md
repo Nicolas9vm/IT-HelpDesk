@@ -19,3 +19,8 @@ Frente a una tarea:
 - Consultar las convenciones de [templates](templates/).
 - Sustituir #N por el número real de Issue después de crearla.
 - Las Pull Requests se abren siempre hacia la rama develop.
+
+## Plantillas disponibles
+
+- Issues: carpeta ISSUE_TEMPLATE (bug, documentation, feature, test).
+- Pull Requests: archivo pull_request_template.md.
