@@ -226,3 +226,14 @@ IT-HelpDesk/
 ├── .gitignore
 └── README.md
 ```
+
+## 14. Documentación técnica
+
+| Documento                                               | Contenido                       |
+| ------------------------------------------------------- | ------------------------------- |
+| [01_compilacion_java.md](docs/01_compilacion_java.md)   | Compilación y ejecución de Java |
+| [02_diseno_java.md](docs/02_diseno_java.md)             | Diseño del backend              |
+| [03_diseno_html.md](docs/03_diseno_html.md)             | Diseño de la interfaz HTML      |
+| [04_diseno_css.md](docs/04_diseno_css.md)               | Diseño visual con CSS           |
+| [05_diseno_javascript.md](docs/05_diseno_javascript.md) | Diseño del frontend JavaScript  |
+| [06_api.md](docs/06_api.md)                             | API REST                        |
