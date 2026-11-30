@@ -50,3 +50,18 @@ Respuesta (200):
 ```json
 { "ok": true }
 ```
+
+## Errores
+
+Cuando algo falla, la respuesta incluye un campo `error`:
+
+```json
+{ "error": "Datos de incidencia no válidos" }
+```
+
+| Código | Significado             | Ejemplo de causa                                                                                    |
+| ------ | ----------------------- | --------------------------------------------------------------------------------------------------- |
+| 400    | Datos no válidos        | Título vacío o de más de 100 caracteres, descripción de más de 1000, prioridad o estado inexistente |
+| 404    | No encontrado           | Ruta inexistente o id de incidencia que no existe                                                   |
+| 405    | Método no permitido     | Usar PUT sobre /api/tickets                                                                         |
+| 500    | Error de almacenamiento | No se pudo escribir en data/tickets.tsv                                                             |
