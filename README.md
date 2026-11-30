@@ -237,3 +237,7 @@ IT-HelpDesk/
 | [04_diseno_css.md](docs/04_diseno_css.md)               | Diseño visual con CSS           |
 | [05_diseno_javascript.md](docs/05_diseno_javascript.md) | Diseño del frontend JavaScript  |
 | [06_api.md](docs/06_api.md)                             | API REST                        |
+
+## 15. Pruebas manuales
+
+Las pruebas manuales para comprobar el funcionamiento de la aplicación están descritas en [tests/README.md](tests/README.md). Se realizan con el servidor iniciado.
