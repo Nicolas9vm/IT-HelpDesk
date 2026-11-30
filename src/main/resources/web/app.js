@@ -2,6 +2,7 @@ const form = document.querySelector('#ticket-form');
 const list = document.querySelector('#tickets');
 const search = document.querySelector('#search');
 const filter = document.querySelector('#filter');
+const priorityFilter = document.querySelector('#priority-filter');
 const message = document.querySelector('#message');
 let tickets = [];
 async function request(path = '', method = 'GET', data) {
@@ -28,7 +29,7 @@ function render() {
     }
     list.replaceChildren();
     const query = search.value.toLowerCase();
-    const visible = tickets.filter(t => (!filter.value || t.status === filter.value) && (t.title + ' ' + t.description).toLowerCase().includes(query));
+    const visible = tickets.filter(t => (!filter.value || t.status === filter.value) && (!priorityFilter.value || t.priority === priorityFilter.value) && (t.title + ' ' + t.description).toLowerCase().includes(query));
     if (!visible.length) list.append(element('p', 'No hay incidencias que mostrar.'));
     for (const t of visible) {
         const card = element('article', '', 'ticket');
@@ -57,3 +58,4 @@ form.addEventListener('submit', async event => {
 });
 search.addEventListener('input', render); filter.addEventListener('change', render);
 refresh().catch(error => { message.textContent = error.message; });
+search.addEventListener('input', render); filter.addEventListener('change', render); priorityFilter.addEventListener('change', render);
