@@ -8,7 +8,6 @@ Para ejecutar IT-HelpDesk es necesario disponer de:
 - Git.
 - Un navegador web (Chrome, Edge, Firefox, etc.).
 
-
 ### 2. Instalación de Java
 
 El JDK (Java Development Kit) incluye las herramientas necesarias
@@ -110,11 +109,11 @@ archivos compilados `.class` en la carpeta `out/`.
 
 Significado de los parámetros:
 
-| Parámetro | Función |
-|---|---|
-| `javac` | Ejecuta el compilador de Java. |
-| `-encoding UTF-8` | Establece la codificación de caracteres. |
-| `-d out` | Indica dónde guardar los archivos compilados. |
+| Parámetro                     | Función                                        |
+| ----------------------------- | ---------------------------------------------- |
+| `javac`                       | Ejecuta el compilador de Java.                 |
+| `-encoding UTF-8`             | Establece la codificación de caracteres.       |
+| `-d out`                      | Indica dónde guardar los archivos compilados.  |
 | `src/main/java/HelpDesk.java` | Archivo de código fuente que se va a compilar. |
 
 ### 7. Ejecutar el servidor
@@ -127,11 +126,11 @@ java -cp out HelpDesk
 
 Significado de los parámetros:
 
-| Parámetro | Función |
-|---|---|
-| `java` | Ejecuta el programa Java. |
-| `-cp out` | Indica dónde se encuentran las clases compiladas. |
-| `HelpDesk` | Clase principal que se va a ejecutar. |
+| Parámetro  | Función                                           |
+| ---------- | ------------------------------------------------- |
+| `java`     | Ejecuta el programa Java.                         |
+| `-cp out`  | Indica dónde se encuentran las clases compiladas. |
+| `HelpDesk` | Clase principal que se va a ejecutar.             |
 
 El servidor permanecerá en ejecución mientras la terminal
 continúe abierta.
@@ -166,13 +165,13 @@ Ctrl + C
 Dependiendo del archivo modificado, será necesario realizar
 diferentes acciones:
 
-| Archivo modificado | Acción necesaria |
-|---|---|
-| HTML (`.html`) | Actualizar el navegador. |
-| CSS (`.css`) | Actualizar el navegador. |
-| JavaScript (`.js`) | Actualizar el navegador. |
-| Java (`.java`) | Detener el servidor, recompilar y volver a ejecutarlo. |
-| Markdown (`.md`) | No requiere reiniciar el servidor. |
+| Archivo modificado | Acción necesaria                                       |
+| ------------------ | ------------------------------------------------------ |
+| HTML (`.html`)     | Actualizar el navegador.                               |
+| CSS (`.css`)       | Actualizar el navegador.                               |
+| JavaScript (`.js`) | Actualizar el navegador.                               |
+| Java (`.java`)     | Detener el servidor, recompilar y volver a ejecutarlo. |
+| Markdown (`.md`)   | No requiere reiniciar el servidor.                     |
 
 Para recompilar y ejecutar Java:
 
@@ -183,15 +182,15 @@ java -cp out HelpDesk
 
 ### 11. Solución de problemas frecuentes
 
-| Problema | Posible causa | Solución |
-|---|---|---|
-| `java` no se reconoce | Java no está instalado o no está en PATH. | Instalar el JDK y reiniciar VS Code. |
-| `javac` no se reconoce | No está instalado el JDK o no está en PATH. | Instalar y configurar el JDK. |
-| `File not found` | La terminal está en un directorio incorrecto. | Situarse en la raíz del proyecto. |
-| `Address already in use` | El puerto 8080 está ocupado. | Detener el proceso que utiliza ese puerto. |
-| No se puede acceder a localhost | El servidor no está funcionando. | Ejecutar el servidor Java. |
-| Los cambios en Java no aparecen | El código no se ha recompilado. | Detener, compilar y ejecutar nuevamente. |
-| Los cambios en CSS o JavaScript no aparecen | El navegador utiliza archivos en caché. | Pulsar Ctrl + F5. |
+| Problema                                    | Posible causa                                 | Solución                                   |
+| ------------------------------------------- | --------------------------------------------- | ------------------------------------------ |
+| `java` no se reconoce                       | Java no está instalado o no está en PATH.     | Instalar el JDK y reiniciar VS Code.       |
+| `javac` no se reconoce                      | No está instalado el JDK o no está en PATH.   | Instalar y configurar el JDK.              |
+| `File not found`                            | La terminal está en un directorio incorrecto. | Situarse en la raíz del proyecto.          |
+| `Address already in use`                    | El puerto 8080 está ocupado.                  | Detener el proceso que utiliza ese puerto. |
+| No se puede acceder a localhost             | El servidor no está funcionando.              | Ejecutar el servidor Java.                 |
+| Los cambios en Java no aparecen             | El código no se ha recompilado.               | Detener, compilar y ejecutar nuevamente.   |
+| Los cambios en CSS o JavaScript no aparecen | El navegador utiliza archivos en caché.       | Pulsar Ctrl + F5.                          |
 
 ### 12. Archivos generados automáticamente
 
@@ -207,3 +206,38 @@ Para ello, se deben excluir mediante el archivo `.gitignore`.
 El código fuente sí debe estar versionado, ya que permite
 a cualquier desarrollador compilar y ejecutar el proyecto
 en su propio ordenador.
+
+## 13. Estructura del proyecto
+
+```text
+IT-HelpDesk/
+├── .github/
+│   ├── ISSUE_TEMPLATE/        Plantillas de issues
+│   ├── templates/             Convenciones de ramas, commits y milestones
+│   ├── CONTRIBUTING.md        Normas de colaboración
+│   └── pull_request_template.md
+├── docs/                      Documentación técnica
+├── src/main/
+│   ├── java/HelpDesk.java     Servidor y API (backend)
+│   └── resources/web/         Interfaz: index.html, style.css, app.js
+├── tests/                     Pruebas manuales
+├── out/                       Archivos compilados (generado, no se sube)
+├── data/                      Datos locales (generado, no se sube)
+├── .gitignore
+└── README.md
+```
+
+## 14. Documentación técnica
+
+| Documento                                               | Contenido                       |
+| ------------------------------------------------------- | ------------------------------- |
+| [01_compilacion_java.md](docs/01_compilacion_java.md)   | Compilación y ejecución de Java |
+| [02_diseno_java.md](docs/02_diseno_java.md)             | Diseño del backend              |
+| [03_diseno_html.md](docs/03_diseno_html.md)             | Diseño de la interfaz HTML      |
+| [04_diseno_css.md](docs/04_diseno_css.md)               | Diseño visual con CSS           |
+| [05_diseno_javascript.md](docs/05_diseno_javascript.md) | Diseño del frontend JavaScript  |
+| [06_api.md](docs/06_api.md)                             | API REST                        |
+
+## 15. Pruebas manuales
+
+Las pruebas manuales para comprobar el funcionamiento de la aplicación están descritas en [tests/README.md](tests/README.md). Se realizan con el servidor iniciado.
