@@ -27,6 +27,9 @@ function render() {
         card.append(element('strong', tickets.filter(t => t.status === status).length), element('span', status));
         stats.append(card);
     }
+    const total = element('div', '', 'stat');
+    total.append(element('strong', tickets.length), element('span', 'Total'));
+    stats.append(total);
     list.replaceChildren();
     const query = search.value.toLowerCase();
     const visible = tickets.filter(t => (!filter.value || t.status === filter.value) && (!priorityFilter.value || t.priority === priorityFilter.value) && (t.title + ' ' + t.description).toLowerCase().includes(query));
