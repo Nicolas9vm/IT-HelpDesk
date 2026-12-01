@@ -33,7 +33,7 @@ function render() {
     if (!visible.length) list.append(element('p', 'No hay incidencias que mostrar.'));
     for (const t of visible) {
         const card = element('article', '', 'ticket');
-        card.append(element('h3', t.title), element('span', 'Prioridad: ' + t.priority, 'priority'), element('p', t.description));
+        card.append(element('h3', t.title), element('span', 'Prioridad: ' + t.priority, 'priority ' + t.priority.toLowerCase()), element('p', t.description));
         const actions = element('div', '', 'actions');
         const select = document.createElement('select');
         select.setAttribute('aria-label', 'Estado de ' + t.title);
