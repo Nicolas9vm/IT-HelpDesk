@@ -50,6 +50,7 @@ function render() {
 }
 async function refresh() { tickets = await request(); render(); }
 async function perform(action) {
+    message.textContent = '';
     try { await action(); await refresh(); message.textContent = 'Cambios guardados.'; }
     catch (error) { message.textContent = error.message; render(); }
 }
