@@ -49,9 +49,15 @@ function render() {
     }
 }
 async function refresh() { tickets = await request(); render(); }
+let messageTimer;
 async function perform(action) {
+    clearTimeout(messageTimer);
     message.textContent = '';
-    try { await action(); await refresh(); message.textContent = 'Cambios guardados.'; }
+    try {
+        await action(); await refresh();
+        message.textContent = 'Cambios guardados.';
+        messageTimer = setTimeout(() => { message.textContent = ''; }, 3000);
+    }
     catch (error) { message.textContent = error.message; render(); }
 }
 form.addEventListener('submit', async event => {
