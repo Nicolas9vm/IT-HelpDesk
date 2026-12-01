@@ -31,3 +31,4 @@ select{max-width:180px}
 .ticket.baja{border-left:4px solid #2e7d32;padding-left:12px}
 .ticket.media{border-left:4px solid #b26a00;padding-left:12px}
 .ticket.alta{border-left:4px solid #a12636;padding-left:12px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
