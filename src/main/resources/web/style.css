@@ -25,3 +25,6 @@ select{max-width:180px}
 
 #message{font-weight:600}@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:12px}.filters{flex-wrap:wrap}}
 .filters select{max-width:200px}
+.priority.baja{color:#2e7d32}
+.priority.media{color:#b26a00}
+.priority.alta{color:#a12636}
