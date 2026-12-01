@@ -1,5 +1,7 @@
 # Pruebas manuales
+
 Con el servidor iniciado:
+
 1. Crear una incidencia válida: aparece con estado Abierta.
 2. Intentar enviar campos vacíos: se rechaza.
 3. Cambiar estado: se actualiza el contador.
@@ -7,3 +9,17 @@ Con el servidor iniciado:
 5. Reiniciar Java: se conservan los datos.
 6. Eliminar una incidencia: desaparece y no vuelve tras reiniciar.
 7. Abrir /api/tickets en el navegador: se obtiene JSON.
+
+## Resultados de la ejecución
+
+Fecha: 1 de diciembre de 2026
+
+| Nº  | Caso                                  | Resultado esperado                    | Resultado obtenido |
+| --- | ------------------------------------- | ------------------------------------- | ------------------ |
+| 1   | Crear una incidencia válida           | Aparece con estado Abierta            | OK                 |
+| 2   | Enviar campos vacíos                  | Se rechaza                            | OK                 |
+| 3   | Cambiar estado                        | Se actualiza el contador              | OK                 |
+| 4   | Buscar un título y filtrar por estado | Se muestran las coincidencias         | OK                 |
+| 5   | Reiniciar Java                        | Se conservan los datos                | OK                 |
+| 6   | Eliminar una incidencia               | Desaparece y no vuelve tras reiniciar | OK                 |
+| 7   | Abrir /api/tickets en el navegador    | Se obtiene JSON                       | OK                 |
