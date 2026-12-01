@@ -23,3 +23,19 @@ Fecha: 1 de diciembre de 2026
 | 5   | Reiniciar Java                        | Se conservan los datos                | OK                 |
 | 6   | Eliminar una incidencia               | Desaparece y no vuelve tras reiniciar | OK                 |
 | 7   | Abrir /api/tickets en el navegador    | Se obtiene JSON                       | OK                 |
+
+## Pruebas de límites de validación
+
+Se ejecutan desde PowerShell con el servidor iniciado, porque el navegador limita la longitud con `maxlength`.
+
+| Nº  | Caso                           | Resultado esperado          | Resultado obtenido |
+| --- | ------------------------------ | --------------------------- | ------------------ |
+| 8   | Título de 100 caracteres       | Se crea la incidencia (201) | OK                 |
+| 9   | Título de 101 caracteres       | Se rechaza con error 400    | OK                 |
+| 10  | Descripción de 1001 caracteres | Se rechaza con error 400    | OK                 |
+
+Ejemplo de comando:
+
+```powershell
+Invoke-RestMethod -Uri http://localhost:8080/api/tickets -Method Post -Body @{title=("a"*101); description="prueba"; priority="Alta"}
+```
