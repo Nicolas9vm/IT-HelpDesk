@@ -8,7 +8,9 @@ let tickets = [];
 async function request(path = '', method = 'GET', data) {
     const options = {method};
     if (data) options.body = new URLSearchParams(data);
-    const response = await fetch('/api/tickets' + path, options);
+    let response;
+    try { response = await fetch('/api/tickets' + path, options); }
+    catch { throw new Error('No se pudo conectar con el servidor'); }
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || 'Error del servidor');
     return result;
@@ -49,8 +51,15 @@ function render() {
     }
 }
 async function refresh() { tickets = await request(); render(); }
+let messageTimer;
 async function perform(action) {
-    try { await action(); await refresh(); message.textContent = 'Cambios guardados.'; }
+    clearTimeout(messageTimer);
+    message.textContent = '';
+    try {
+        await action(); await refresh();
+        message.textContent = 'Cambios guardados.';
+        messageTimer = setTimeout(() => { message.textContent = ''; }, 3000);
+    }
     catch (error) { message.textContent = error.message; render(); }
 }
 form.addEventListener('submit', async event => {
