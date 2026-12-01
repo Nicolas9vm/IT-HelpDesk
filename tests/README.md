@@ -39,3 +39,17 @@ Ejemplo de comando:
 ```powershell
 Invoke-RestMethod -Uri http://localhost:8080/api/tickets -Method Post -Body @{title=("a"*101); description="prueba"; priority="Alta"}
 ```
+
+## Pruebas de rutas y métodos no válidos
+
+| Nº  | Caso                        | Resultado esperado                    | Resultado obtenido |
+| --- | --------------------------- | ------------------------------------- | ------------------ |
+| 11  | Abrir /noexiste             | Error 404: "Ruta no encontrada"       | OK                 |
+| 12  | Abrir /api/tickets/noexiste | Error 404: "Incidencia no encontrada" | OK                 |
+| 13  | Enviar PUT a /api/tickets   | Error 405: "Método no permitido"      | OK                 |
+
+Ejemplo de comando:
+
+```powershell
+Invoke-RestMethod -Uri http://localhost:8080/api/tickets -Method Put
+```
